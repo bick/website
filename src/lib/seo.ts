@@ -7,10 +7,10 @@ type PageMetadata = {
 export const siteMetadata: PageMetadata = {
   home: {
     title: "Owen Bick",
-    description: "Owen Bick is an engineering manager in Austin. He writes about engineering leadership.",
+    description: "Owen Bick is an engineering manager in Austin.",
     openGraph: {
       title: "Owen Bick",
-      description: "Owen Bick is an engineering manager in Austin. He writes about engineering leadership.",
+      description: "Owen Bick is an engineering manager in Austin.",
     },
   },
   about: {

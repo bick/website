@@ -7,7 +7,7 @@ import Link from "next/link"
 const EMAIL = "owenbick@gmail.com"
 
 const BIO =
-  "Owen Bick is a Senior Engineering Manager at Imprint. He has been writing software for over 15 years and previously led engineering teams at Smile Doctors and Discount Drug Network. He writes about engineering leadership at owenbick.com."
+  "Owen Bick is a Senior Engineering Manager at Imprint. He has been writing software for over 15 years and previously led engineering teams at Smile Doctors and Discount Drug Network."
 
 const talks: { category: string; title: string; description: ReactNode }[] = [
   {

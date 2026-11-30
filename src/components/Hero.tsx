@@ -24,7 +24,7 @@ export default function Hero({ type, title, subtitle, gradient }: HeroProps) {
         <div className="container">
           <p className="label mb-5">Austin, Texas</p>
           <h1 className="page-title max-w-155">
-            I&apos;m Owen Bick. I manage engineering teams and write about the job.
+            I&apos;m Owen Bick. I lead engineering teams.
           </h1>
           <p className="max-w-140 mt-7 text-muted-foreground">
             I&apos;m a Senior Engineering Manager at <a href="https://imprint.co">Imprint</a>, on the Member Experience
