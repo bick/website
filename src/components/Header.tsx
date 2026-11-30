@@ -130,8 +130,11 @@ const Header: React.FC = () => {
             {isHome ? (
               <>
                 <span
-                  className={`${linkClasses} !mx-0 cursor-pointer select-none items-center !py-0 !text-3xl transition-transform [transition-duration:800ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]`}
-                  style={{ transform: `rotate(${logoSpin}deg)` }}
+                  className={`${linkClasses} !mx-0 cursor-pointer select-none items-center !py-0 !text-3xl`}
+                  style={{
+                    transform: `rotate(${logoSpin}deg)`,
+                    transition: "transform 800ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  }}
                   onClick={() => setLogoSpin((prev) => prev + 720)}
                 >
                   👻
