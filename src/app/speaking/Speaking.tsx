@@ -7,7 +7,7 @@ import Link from "next/link"
 const EMAIL = "owenbick@gmail.com"
 
 const BIO =
-  "Owen Bick is an engineering leader who builds teams, ships products, and scales startups. He started writing code as a teenager and has spent 15+ years building products and leading engineering teams. He is currently a Senior Engineering Manager at Imprint and writes about engineering leadership at owenbick.com."
+  "Owen Bick is a Senior Engineering Manager at Imprint. He has been writing software for over 15 years and previously led engineering teams at Smile Doctors and Discount Drug Network."
 
 const talks: { category: string; title: string; description: ReactNode }[] = [
   {
@@ -90,8 +90,8 @@ export default function Speaking() {
   return (
     <>
       <section className="relative overflow-hidden pb-16 pt-40">
-        <div className="hero-fade-in bg-linear-to-br absolute inset-0 from-orange-200 via-background to-amber-200/80 dark:from-orange-950/70 dark:to-amber-950/40" />
-        <div className="hero-fade-in pointer-events-none absolute inset-0 mix-blend-overlay">
+        <div className="backdrop-fade-in bg-linear-to-br absolute inset-0 from-orange-200 via-background to-amber-200/80 dark:from-orange-950/70 dark:to-amber-950/40" />
+        <div className="backdrop-fade-in pointer-events-none absolute inset-0 mix-blend-overlay">
           <svg className="h-full w-full">
             <filter id="speakingGrain">
               <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
@@ -104,32 +104,26 @@ export default function Speaking() {
         <div className="container relative z-10">
           <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
             <div className="min-w-0 md:max-w-[560px]">
-              <div className="title-fade-in" style={{ animationDelay: "0.1s" }}>
+              <div>
                 <p className="label mb-5">Speaking</p>
                 <h1 className="page-title" style={{ fontSize: "clamp(36px, 5vw, 44px)", lineHeight: 1.1 }}>
-                  Talks on building engineering teams, shipping with craft, and where software companies go next.
+                  Talks on engineering leadership.
                 </h1>
               </div>
-              <p
-                className="subtext-in mt-6 text-lg leading-normal text-muted-foreground"
-                style={{ animationDelay: "0.3s" }}
-              >
-                I speak at conferences, company offsites, and podcasts about engineering leadership from the inside:
-                what it takes to scale a team at a startup without losing the quality bar.
+              <p className="mt-6 text-lg leading-normal text-muted-foreground">
+                I give talks and do podcasts about managing engineering teams, keeping quality up as a team grows, and
+                how AI is changing the work. If you&apos;re putting together an event, I&apos;m happy to hear about it.
               </p>
-              <div className="subtext-in mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.3s" }}>
+              <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#book" className={buttonPrimary}>
-                  Invite me to speak
+                  Get in touch
                 </a>
                 <a href="#kit" className={buttonSecondary}>
                   Speaker kit
                 </a>
               </div>
             </div>
-            <div
-              className="subtext-in relative aspect-[4/5] w-full max-w-[260px] shrink-0 overflow-hidden rounded-md border"
-              style={{ animationDelay: "0.3s" }}
-            >
+            <div className="media-in relative aspect-[4/5] w-full max-w-[260px] shrink-0 overflow-hidden rounded-md border">
               <Image src="/static/owen2026.jpeg" alt="Owen Bick" fill className="object-cover" priority />
             </div>
           </div>
@@ -138,7 +132,7 @@ export default function Speaking() {
         <div className="bg-linear-to-t absolute bottom-0 left-0 right-0 h-16 from-background to-transparent" />
       </section>
 
-      <div className="subtext-in container pb-8" style={{ animationDelay: "0.3s" }}>
+      <div className="container pb-8">
         <Row label="Talks">
           <div className="flex flex-col border-t">
             {talks.map((talk, index) => (

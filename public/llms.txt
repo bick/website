@@ -1,10 +1,10 @@
 # Owen Bick
 
-> Software engineer based in Austin.
+> Engineering manager in Austin.
 
 ## About
 
-Owen Bick is a software engineer who builds web and mobile platforms, booking systems, and digital products. He works across the full stack with technologies like Next.js, React, TypeScript, and Tailwind CSS.
+Owen Bick is a Senior Engineering Manager at Imprint. He has been writing software for over 15 years and previously led engineering teams at Smile Doctors and Discount Drug Network. He also runs Weekend Labs, a small product consultancy.
 
 ## Pages
 

@@ -55,8 +55,8 @@ export default async function Page({ params }: PageProps) {
       <Link href="/blog" className="portfolio-item label absolute left-6 top-9 z-[10000] hidden no-underline lg:block">
         &larr; Back to Blog
       </Link>
-      <Hero title={post.title} subtitle={post.date} gradient="blue" splitText={false} />
-      <article className="subtext-in pb-20" style={{ animationDelay: "0.3s" }}>
+      <Hero title={post.title} subtitle={post.date} gradient="blue" />
+      <article className="pb-20">
         <div className="container">
           <div className="prose">
             <Content />

@@ -14,8 +14,8 @@ export default function NewsletterDialog({ open, onOpenChange }: NewsletterDialo
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Subscribe to my newsletter</DialogTitle>
-          <DialogDescription>Thoughts on engineering, leadership, and building things.</DialogDescription>
+          <DialogTitle>Newsletter</DialogTitle>
+          <DialogDescription>New posts by email. Nothing else.</DialogDescription>
         </DialogHeader>
         <iframe
           src={`${SUBSTACK_URL}/embed`}

@@ -9,12 +9,11 @@ export default function About() {
         <div className="section">
           <h2 className="label">About</h2>
           <p className="max-w-[620px]">
-            I&apos;m an engineering leader with 15+ years of experience building products and scaling teams. I started
-            writing code as a teenager and never really stopped. Right now I&apos;m a Senior Engineering Manager at Imprint. I also run Weekend Labs, a product consultancy
-            where I help startups go from idea to shipped product.
+            I&apos;ve been writing software for over 15 years, starting as a teenager. These days I&apos;m a Senior
+            Engineering Manager at Imprint. I also run Weekend Labs, a small product consultancy.
           </p>
           <Link href="/about" className="portfolio-item more-link">
-            More about me
+            About me
           </Link>
         </div>
       </div>
