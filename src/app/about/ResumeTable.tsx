@@ -23,6 +23,7 @@ export default function ResumeTable() {
     {
       title: "Senior Engineering Manager",
       company: "Imprint",
+      logo: "/static/logos/imprint.png",
       period: "Nov 2026 - Present",
       achievements: [
         "Member Experience team",
