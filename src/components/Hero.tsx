@@ -2,6 +2,8 @@
 
 import React from "react"
 
+import ImprintLogo from "@/components/ImprintLogo"
+
 type HeroProps = {
   type?: string
   title?: string
@@ -25,8 +27,12 @@ export default function Hero({ type, title, subtitle, gradient }: HeroProps) {
           <p className="label mb-5">Austin, Texas</p>
           <h1 className="page-title max-w-155">I&apos;m Owen Bick. I lead engineering teams.</h1>
           <p className="max-w-140 mt-7 text-muted-foreground">
-            I&apos;m a Senior Engineering Manager at <a href="https://imprint.co">Imprint</a>, on the Member Experience
-            team. Before that I led teams at Smile Doctors and Discount Drug Network.
+            I&apos;m a Senior Engineering Manager at{" "}
+            <a href="https://imprint.co">
+              <ImprintLogo className="mr-1 inline-block h-[1em] w-[1em] align-[-0.125em]" />
+              Imprint
+            </a>
+            , on the Member Experience team. Before that I led teams at Smile Doctors and Discount Drug Network.
           </p>
         </div>
       </section>
