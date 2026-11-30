@@ -130,7 +130,7 @@ const Header: React.FC = () => {
             {isHome ? (
               <>
                 <span
-                  className={`${linkClasses} duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] !mx-0 cursor-pointer select-none items-center !py-0 !text-3xl transition-transform`}
+                  className={`${linkClasses} !mx-0 cursor-pointer select-none items-center !py-0 !text-3xl transition-transform [transition-duration:800ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]`}
                   style={{ transform: `rotate(${logoSpin}deg)` }}
                   onClick={() => setLogoSpin((prev) => prev + 720)}
                 >
@@ -236,7 +236,7 @@ const Header: React.FC = () => {
 
           {/* Slides open and closed: grid rows animate 0fr -> 1fr, so the height follows the content. */}
           <div
-            className={`ease-[cubic-bezier(0.22,1,0.36,1)] grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ${
+            className={`grid transition-[grid-template-rows,opacity] duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
               mobileOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
             }`}
             inert={!mobileOpen}
