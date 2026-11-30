@@ -92,7 +92,6 @@ const Header: React.FC = () => {
     { href: "/about", label: "About" },
     { href: "/blog", label: "Blog" },
     { href: "/speaking", label: "Speaking" },
-    { href: "/reviews", label: "Reviews" },
   ]
 
   const socialLinks: SocialLink[] = [
