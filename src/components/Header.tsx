@@ -1,24 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 import NewsletterDialog from "@/components/NewsletterDialog";
 import ThemeToggle from "@/components/ThemeToggle";
-
-
-
-
-
-interface VanillaTiltElement extends HTMLElement {
-  vanillaTilt?: {
-    destroy: () => void
-  }
-}
 
 interface MenuItem {
   href: string
@@ -31,58 +19,36 @@ interface SocialLink {
   label: string
 }
 
-interface SparkleProps {
-  x: number
-  y: number
-}
-
 interface SparkleData {
   id: string
-  x: number
-  y: number
+  style: React.CSSProperties
 }
 
-const SparkleEffect: React.FC<SparkleProps> = ({ x, y }) => {
-  const randomDuration: number = Math.random() * 0.6 + 0.8
-  const randomScale: number = Math.random() * 0.7 + 0.7
-
-  return (
-    <motion.div
-      className="pointer-events-none absolute text-lg"
-      initial={{ x, y, scale: 0, opacity: 0 }}
-      animate={{
-        y: y - 80 - Math.random() * 40,
-        x: x + (Math.random() * 60 - 30),
-        scale: randomScale,
-        opacity: [0, 1, 0],
-        rotate: Math.random() * 360,
-      }}
-      transition={{ duration: randomDuration, ease: "easeOut" }}
-      exit={{ opacity: 0 }}
-    >
-      ✨
-    </motion.div>
-  )
+// Decorative only: the sparkles are emoji confetti, never text, so they're allowed to move.
+function makeSparkle(id: string, width: number, height: number): SparkleData {
+  const x = Math.random() * width
+  const y = Math.random() * height
+  return {
+    id,
+    style: {
+      "--x": `${x}px`,
+      "--y": `${y}px`,
+      "--tx": `${x + (Math.random() * 60 - 30)}px`,
+      "--ty": `${y - 80 - Math.random() * 40}px`,
+      "--s": Math.random() * 0.7 + 0.7,
+      "--r": `${Math.random() * 360}deg`,
+      "--d": `${Math.random() * 0.6 + 0.8}s`,
+    } as React.CSSProperties,
+  }
 }
 
 function HamburgerIcon({ open }: { open: boolean }) {
+  const bar = "block h-[2px] w-5 rounded-full bg-foreground transition-transform duration-300"
   return (
     <div className="flex h-5 w-5 flex-col items-center justify-center gap-[5px]">
-      <motion.span
-        className="block h-[2px] w-5 rounded-full bg-foreground"
-        animate={open ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
-        transition={{ duration: 0.3 }}
-      />
-      <motion.span
-        className="block h-[2px] w-5 rounded-full bg-foreground"
-        animate={open ? { opacity: 0 } : { opacity: 1 }}
-        transition={{ duration: 0.2 }}
-      />
-      <motion.span
-        className="block h-[2px] w-5 rounded-full bg-foreground"
-        animate={open ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
-        transition={{ duration: 0.3 }}
-      />
+      <span className={`${bar} ${open ? "translate-y-[7px] rotate-45" : ""}`} />
+      <span className={`block h-[2px] w-5 rounded-full bg-foreground transition-opacity duration-200 ${open ? "opacity-0" : ""}`} />
+      <span className={`${bar} ${open ? "-translate-y-[7px] -rotate-45" : ""}`} />
     </div>
   )
 }
@@ -90,7 +56,6 @@ function HamburgerIcon({ open }: { open: boolean }) {
 const Header: React.FC = () => {
   const pathname: string = usePathname()
   const isHome = pathname === "/"
-  const tiltRef = useRef<HTMLUListElement>(null)
   const [sparkles, setSparkles] = useState<SparkleData[]>([])
   const [logoSpin, setLogoSpin] = useState(0)
   const [tooltipReady, setTooltipReady] = useState(true)
@@ -103,8 +68,6 @@ const Header: React.FC = () => {
     setTooltipReady(false)
     setMobileOpen(false)
   }, [pathname])
-
-
 
   const menuItems: MenuItem[] = [
     { href: "/about", label: "About" },
@@ -124,47 +87,19 @@ const Header: React.FC = () => {
   const createSparkles = (): void => {
     if (!buttonRef.current) return
     const buttonRect: DOMRect = buttonRef.current.getBoundingClientRect()
-    const newSparkles: SparkleData[] = []
-    for (let i = 0; i < 12; i++) {
-      newSparkles.push({
-        id: `sparkle-${Date.now()}-${i}`,
-        x: Math.random() * buttonRect.width,
-        y: Math.random() * buttonRect.height,
-      })
-    }
-    setSparkles(newSparkles)
+    const stamp = Date.now()
+    setSparkles(
+      Array.from({ length: 12 }, (_, i) => makeSparkle(`sparkle-${stamp}-${i}`, buttonRect.width, buttonRect.height))
+    )
     setTimeout(() => setSparkles([]), 1500)
   }
-
-  useEffect(() => {
-    if (tiltRef.current) {
-      import("vanilla-tilt").then((VanillaTilt) => {
-        if (tiltRef.current) {
-          VanillaTilt.default.init(tiltRef.current, {
-            max: 5,
-            speed: 400,
-            glare: true,
-            "max-glare": 0.05,
-          })
-        }
-      })
-      return () => {
-        if (tiltRef.current) {
-          const tiltElement = tiltRef.current as VanillaTiltElement
-          tiltElement.vanillaTilt?.destroy()
-        }
-      }
-    }
-  }, [])
 
   return (
     <>
       <header className="header fixed top-0 z-[9999] flex w-full items-center p-1 md:py-4">
         {/* Desktop nav */}
         <ul
-          className="mx-auto hidden w-full items-center justify-center rounded-[10px] border border-foreground/20 bg-background/60 dark:bg-[rgba(0,0,0,0.25)] px-4 py-0.5 backdrop-blur-md transition-shadow duration-200 ease-in-out md:flex md:max-w-fit"
-          ref={tiltRef}
-        >
+          className="mx-auto hidden w-full items-center justify-center rounded-[10px] border border-foreground/20 bg-background/60 dark:bg-[rgba(0,0,0,0.25)] px-4 py-0.5 backdrop-blur-md md:flex md:max-w-fit">
           <li
             className="group relative mr-4"
             onMouseLeave={() => {
@@ -173,14 +108,13 @@ const Header: React.FC = () => {
           >
             {isHome ? (
               <>
-                <motion.span
-                  className={`${linkClasses} !mx-0 cursor-pointer select-none items-center !py-0 !text-3xl`}
-                  animate={{ rotate: logoSpin }}
-                  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                <span
+                  className={`${linkClasses} !mx-0 cursor-pointer select-none items-center !py-0 !text-3xl transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)]`}
+                  style={{ transform: `rotate(${logoSpin}deg)` }}
                   onClick={() => setLogoSpin((prev) => prev + 720)}
                 >
                   👻
-                </motion.span>
+                </span>
                 {tooltipReady && (
                   <div className="pointer-events-none absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap rounded-md bg-neutral-800 px-2.5 py-1.5 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 dark:bg-neutral-200 dark:text-black">
                     <div className="absolute -top-[6px] left-1/2 h-0 w-0 -translate-x-1/2 border-b-[6px] border-l-[6px] border-r-[6px] border-b-neutral-800 border-l-transparent border-r-transparent dark:border-b-neutral-200" />
@@ -229,7 +163,7 @@ const Header: React.FC = () => {
           </li>
 
           <li className="relative">
-            <motion.div ref={buttonRef} className="relative" whileTap={{ scale: 0.97 }}>
+            <div ref={buttonRef} className="relative">
               <button
                 type="button"
                 className="ease my-0 ml-2 flex items-center rounded-[10px] border-b-0 border-none bg-foreground/10 px-[14px] py-[7px] text-[15px] font-medium leading-5 text-foreground shadow-[inset_0_0_20px_rgba(255,255,255,0.15),inset_0_1px_1px_rgba(255,255,255,0.15)] transition-all duration-200 hover:shadow-none"
@@ -240,12 +174,12 @@ const Header: React.FC = () => {
               >
                 ✨&nbsp;&nbsp;Subscribe to newsletter
               </button>
-              <AnimatePresence>
-                {sparkles.map((sparkle) => (
-                  <SparkleEffect key={sparkle.id} x={sparkle.x} y={sparkle.y} />
-                ))}
-              </AnimatePresence>
-            </motion.div>
+              {sparkles.map((sparkle) => (
+                <span key={sparkle.id} className="sparkle" style={sparkle.style} aria-hidden="true">
+                  ✨
+                </span>
+              ))}
+            </div>
           </li>
         </ul>
 
@@ -279,15 +213,8 @@ const Header: React.FC = () => {
             </div>
           </div>
 
-          <AnimatePresence>
-            {mobileOpen && (
-              <motion.div
-                className="overflow-hidden"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              >
+          {mobileOpen && (
+              <div>
                 <div className="px-4 pb-5 pt-3">
                   <nav className="flex flex-col gap-1">
                     {menuItems.map((item) => (
@@ -315,9 +242,8 @@ const Header: React.FC = () => {
                     </button>
                   </div>
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+              </div>
+          )}
         </div>
       </header>
       <NewsletterDialog open={newsletterOpen} onOpenChange={setNewsletterOpen} />

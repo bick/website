@@ -34,7 +34,7 @@ export default function Home() {
   return (
     <>
       <Hero title="Contact me" gradient="red" />
-      <section className="subtext-in social pb-20" style={{ animationDelay: "0.3s" }}>
+      <section className="social pb-20">
         <div className="container">
           <div className="section">
             <h2 className="label">Email me</h2>

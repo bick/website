@@ -110,7 +110,7 @@ export default function ResumeTable() {
   ]
 
   return (
-    <section className="subtext-in pb-20" style={{ animationDelay: "0.6s" }}>
+    <section className="pb-20">
       <div className="container">
         <h2 className="label mt-12">Experience</h2>
         <Card className="mt-6">

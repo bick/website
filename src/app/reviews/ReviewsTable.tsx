@@ -260,7 +260,7 @@ export default function ReviewsTable() {
   }
 
   return (
-    <section className="subtext-in pb-20" style={{ animationDelay: "0.3s" }}>
+    <section className="pb-20">
       <div className="container">
         <div className="mb-6 flex">
           <Select value={selectedTag} onValueChange={setSelectedTag}>

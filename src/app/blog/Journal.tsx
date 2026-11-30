@@ -12,7 +12,7 @@ export default function JournalPage() {
   return (
     <>
       <Hero title="Blog" subtitle="Thoughts on engineering, leadership, and building things." gradient="blue" />
-      <section className="subtext-in pb-20" style={{ animationDelay: "0.3s" }}>
+      <section className="pb-20">
         <div className="container">
           <div className="flex flex-col border-t">
             {posts.map((post) => (

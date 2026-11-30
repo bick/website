@@ -139,79 +139,11 @@
 }
 
 /*
- * Entrance animations fill backwards only: once finished they drop off the element, so it stops
- * holding a compositor layer (and a stacking context) for the rest of the page's life.
+ * Motion policy: text is never animated. It paints in place on the first frame. Only supporting
+ * visuals (backdrops, images, decorative stars and shapes) get motion, and only on opacity and
+ * transform so it stays on the compositor. Entrance animations fill backwards only: once finished
+ * they drop off the element, so it stops holding a compositor layer.
  */
-@keyframes heroFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.hero-fade-in {
-    animation: heroFadeIn 0.3s ease-out backwards;
-}
-
-@keyframes splitTextIn {
-    from {
-        opacity: 0;
-        transform: translateY(120%);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.split-word {
-    display: inline-block;
-    overflow: clip;
-    padding: 0.15em 0.06em 0.2em;
-    margin: -0.15em -0.06em -0.2em;
-    white-space: nowrap;
-}
-
-.split-item {
-    display: inline-block;
-    animation: splitTextIn 0.7s cubic-bezier(0.19, 1, 0.22, 1) backwards;
-}
-
-@keyframes subtextIn {
-    from {
-        opacity: 0;
-        transform: translateY(4px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.subtext-in {
-    animation: subtextIn 0.6s ease-out backwards;
-}
-
-/* Titles that don't use SplitText: a quiet fade with a slight rise. */
-@keyframes titleFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.title-fade-in {
-    animation: titleFadeIn 0.9s cubic-bezier(0.19, 1, 0.22, 1) backwards;
-}
-
 @keyframes backdropFadeIn {
     from {
         opacity: 0;
@@ -222,7 +154,42 @@
     animation: backdropFadeIn 0.6s ease-out backwards;
 }
 
-/* Twinkle and float only touch opacity and transform, so they run on the compositor. */
+/* Images and other media: a short fade with a hint of scale. */
+@keyframes mediaIn {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+}
+
+.media-in {
+    animation: mediaIn 0.5s cubic-bezier(0.19, 1, 0.22, 1) backwards;
+}
+
+/* Decorative sparkles from the newsletter button. Positions come from CSS variables. */
+@keyframes sparkle {
+    0% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(0) rotate(0deg);
+    }
+    40% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(var(--s)) rotate(var(--r));
+    }
+}
+
+.sparkle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    font-size: 1.125rem;
+    animation: sparkle var(--d) ease-out forwards;
+}
+
 @keyframes starTwinkle {
     0%,
     100% {
@@ -282,20 +249,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .split-item,
-    .subtext-in,
-    .title-fade-in,
-    .hero-fade-in,
+    .media-in,
     .backdrop-fade-in,
     .star-group,
     .bubble-float-home,
     .bubble-float-about {
         animation: none;
     }
-}
 
-html {
-    scroll-behavior: smooth;
+    .sparkle {
+        display: none;
+    }
 }
 
 body {

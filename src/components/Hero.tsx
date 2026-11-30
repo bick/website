@@ -3,14 +3,11 @@
 import React from "react"
 import { GiTexas } from "react-icons/gi"
 
-import SplitText from "@/components/SplitText"
-
 type HeroProps = {
   type?: string
   title?: string
   subtitle?: string
   gradient?: string
-  splitText?: boolean
 }
 
 const GRADIENTS: Record<string, string> = {
@@ -21,22 +18,21 @@ const GRADIENTS: Record<string, string> = {
   orange: "from-orange-200 dark:from-orange-950/70 via-background to-amber-200/80 dark:to-amber-950/40",
 }
 
-export default function Hero({ type, title, subtitle, gradient, splitText = true }: HeroProps) {
+export default function Hero({ type, title, subtitle, gradient }: HeroProps) {
   if (type === "home") {
     return (
       <section className="pb-24 pt-48">
         <div className="container">
-          <p className="subtext-in label mb-5">
+          <p className="label mb-5">
             Engineering leader based in <GiTexas className="mx-0.5 inline align-[-4px] text-base text-foreground" />{" "}
             Austin
           </p>
           <h1 className="page-title max-w-155">
-            <SplitText delay={0.1}>
-              I build engineering teams, ship products, and help startups scale without giving up on <em>craft</em>.
-            </SplitText>
+            I build engineering teams, ship products, and help startups scale without giving up on <em>craft</em>.
           </h1>
-          <p className="subtext-in max-w-140 mt-7 text-muted-foreground" style={{ animationDelay: "0.5s" }}>
-            I&apos;m a Senior Engineering Manager at <a href="https://imprint.co">Imprint</a>. I write about engineering leadership.
+          <p className="max-w-140 mt-7 text-muted-foreground">
+            I&apos;m a Senior Engineering Manager at <a href="https://imprint.co">Imprint</a>. I write about engineering
+            leadership.
           </p>
         </div>
       </section>
@@ -49,9 +45,9 @@ export default function Hero({ type, title, subtitle, gradient, splitText = true
 
   return (
     <section className="relative overflow-hidden pb-20 pt-40">
-      <div className={`bg-linear-to-br absolute inset-0 ${gradientClass} hero-fade-in`} />
+      <div className={`bg-linear-to-br absolute inset-0 ${gradientClass} backdrop-fade-in`} />
 
-      <div className="hero-fade-in pointer-events-none absolute inset-0 mix-blend-overlay">
+      <div className="backdrop-fade-in pointer-events-none absolute inset-0 mix-blend-overlay">
         <svg className="h-full w-full">
           <filter id="heroGrain">
             <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
@@ -62,20 +58,8 @@ export default function Hero({ type, title, subtitle, gradient, splitText = true
       </div>
 
       <div className="container relative z-10">
-        {splitText ? (
-          <h1 className="page-title">
-            <SplitText>{title}</SplitText>
-          </h1>
-        ) : (
-          <h1 className="page-title title-fade-in" style={{ animationDelay: "0.1s" }}>
-            {title}
-          </h1>
-        )}
-        {subtitle && (
-          <p className="subtext-in max-w-140 mt-4 text-muted-foreground" style={{ animationDelay: "0.3s" }}>
-            {subtitle}
-          </p>
-        )}
+        <h1 className="page-title">{title}</h1>
+        {subtitle && <p className="max-w-140 mt-4 text-muted-foreground">{subtitle}</p>}
       </div>
 
       <div className="bg-linear-to-t absolute bottom-0 left-0 right-0 h-16 from-background to-transparent" />
