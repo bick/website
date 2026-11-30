@@ -33,11 +33,11 @@ function LiveClock() {
 export default function Home() {
   return (
     <>
-      <Hero title="Contact me" gradient="red" />
+      <Hero title="Contact" subtitle="Email is the best way to reach me." gradient="red" />
       <section className="social pb-20">
         <div className="container">
           <div className="section">
-            <h2 className="label">Email me</h2>
+            <h2 className="label">Email</h2>
             <a href="mailto:owenbick@gmail.com">owenbick@gmail.com</a>
           </div>
           <div className="section">

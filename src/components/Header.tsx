@@ -172,7 +172,7 @@ const Header: React.FC = () => {
                   setNewsletterOpen(true)
                 }}
               >
-                ✨&nbsp;&nbsp;Subscribe to newsletter
+                Subscribe
               </button>
               {sparkles.map((sparkle) => (
                 <span key={sparkle.id} className="sparkle" style={sparkle.style} aria-hidden="true">
@@ -238,7 +238,7 @@ const Header: React.FC = () => {
                       }}
                       className="inline-block rounded-lg bg-foreground/10 px-5 py-2.5 text-base font-medium text-foreground no-underline shadow-[inset_0_0_20px_rgba(255,255,255,0.15)] transition-all hover:bg-foreground/20"
                     >
-                      ✨ Subscribe to newsletter
+                      Subscribe
                     </button>
                   </div>
                 </div>

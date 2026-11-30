@@ -7,7 +7,7 @@ import Link from "next/link"
 const EMAIL = "owenbick@gmail.com"
 
 const BIO =
-  "Owen Bick is an engineering leader who builds teams, ships products, and scales startups. He started writing code as a teenager and has spent 15+ years building products and leading engineering teams. He is currently a Senior Engineering Manager at Imprint and writes about engineering leadership at owenbick.com."
+  "Owen Bick is a Senior Engineering Manager at Imprint. He has been writing software for over 15 years and previously led engineering teams at Smile Doctors and Discount Drug Network. He writes about engineering leadership at owenbick.com."
 
 const talks: { category: string; title: string; description: ReactNode }[] = [
   {
@@ -107,16 +107,16 @@ export default function Speaking() {
               <div>
                 <p className="label mb-5">Speaking</p>
                 <h1 className="page-title" style={{ fontSize: "clamp(36px, 5vw, 44px)", lineHeight: 1.1 }}>
-                  Talks on building engineering teams, shipping with craft, and where software companies go next.
+                  Talks on engineering leadership.
                 </h1>
               </div>
               <p className="mt-6 text-lg leading-normal text-muted-foreground">
-                I speak at conferences, company offsites, and podcasts about engineering leadership from the inside:
-                what it takes to scale a team at a startup without losing the quality bar.
+                I give talks and do podcasts about managing engineering teams, keeping quality up as a team grows, and
+                how AI is changing the work. If you&apos;re putting together an event, I&apos;m happy to hear about it.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#book" className={buttonPrimary}>
-                  Invite me to speak
+                  Get in touch
                 </a>
                 <a href="#kit" className={buttonSecondary}>
                   Speaker kit

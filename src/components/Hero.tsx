@@ -1,7 +1,6 @@
 "use client"
 
 import React from "react"
-import { GiTexas } from "react-icons/gi"
 
 type HeroProps = {
   type?: string
@@ -23,16 +22,13 @@ export default function Hero({ type, title, subtitle, gradient }: HeroProps) {
     return (
       <section className="pb-24 pt-48">
         <div className="container">
-          <p className="label mb-5">
-            Engineering leader based in <GiTexas className="mx-0.5 inline align-[-4px] text-base text-foreground" />{" "}
-            Austin
-          </p>
+          <p className="label mb-5">Austin, Texas</p>
           <h1 className="page-title max-w-155">
-            I build engineering teams, ship products, and help startups scale without giving up on <em>craft</em>.
+            I&apos;m Owen Bick. I manage engineering teams and write about the job.
           </h1>
           <p className="max-w-140 mt-7 text-muted-foreground">
-            I&apos;m a Senior Engineering Manager at <a href="https://imprint.co">Imprint</a>. I write about engineering
-            leadership.
+            I&apos;m a Senior Engineering Manager at <a href="https://imprint.co">Imprint</a>, on the Member Experience
+            team. Before that I led teams at Smile Doctors and Discount Drug Network.
           </p>
         </div>
       </section>

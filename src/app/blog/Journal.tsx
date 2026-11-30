@@ -11,7 +11,7 @@ export { posts }
 export default function JournalPage() {
   return (
     <>
-      <Hero title="Blog" subtitle="Thoughts on engineering, leadership, and building things." gradient="blue" />
+      <Hero title="Blog" subtitle="Notes on engineering leadership." gradient="blue" />
       <section className="pb-20">
         <div className="container">
           <div className="flex flex-col border-t">

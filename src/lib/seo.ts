@@ -1,28 +1,24 @@
 import type { Metadata } from "next"
 
-
-
-
-
 type PageMetadata = {
   [key: string]: Metadata
 }
 
 export const siteMetadata: PageMetadata = {
   home: {
-    title: "Owen Bick – A software engineer based in Austin",
-    description: "Owen Bick is a software engineer based in Austin.",
+    title: "Owen Bick",
+    description: "Owen Bick is an engineering manager in Austin. He writes about engineering leadership.",
     openGraph: {
-      title: "Owen Bick – A software engineer based in Austin",
-      description: "Owen Bick is a software engineer based in Austin.",
+      title: "Owen Bick",
+      description: "Owen Bick is an engineering manager in Austin. He writes about engineering leadership.",
     },
   },
   about: {
     title: "About – Owen Bick",
-    description: "Who is Owen Bick?",
+    description: "About Owen Bick, an engineering manager in Austin.",
     openGraph: {
       title: "About – Owen Bick",
-      description: "Who is Owen Bick?",
+      description: "About Owen Bick, an engineering manager in Austin.",
     },
   },
   resume: {
@@ -35,36 +31,34 @@ export const siteMetadata: PageMetadata = {
   },
   journal: {
     title: "Blog – Owen Bick",
-    description: "Thoughts on engineering, leadership, and building things.",
+    description: "Notes on engineering leadership.",
     openGraph: {
       title: "Blog – Owen Bick",
-      description: "Thoughts on engineering, leadership, and building things.",
+      description: "Notes on engineering leadership.",
     },
   },
   reviews: {
     title: "Reviews – Owen Bick",
-    description: "Owen Bick's reviews where I review random stuff.",
+    description: "Things Owen Bick has rated out of five stars.",
     openGraph: {
       title: "Reviews – Owen Bick",
-      description: "Owen Bick's reviews where I review random stuff.",
+      description: "Things Owen Bick has rated out of five stars.",
     },
   },
   speaking: {
     title: "Speaking – Owen Bick",
-    description:
-      "Owen Bick speaks about building engineering teams, shipping with craft, and where software companies go next.",
+    description: "Owen Bick gives talks on engineering leadership.",
     openGraph: {
       title: "Speaking – Owen Bick",
-      description:
-        "Owen Bick speaks about building engineering teams, shipping with craft, and where software companies go next.",
+      description: "Owen Bick gives talks on engineering leadership.",
     },
   },
   contact: {
     title: "Contact – Owen Bick",
-    description: "Get in touch with Owen Bick.",
+    description: "How to reach Owen Bick.",
     openGraph: {
       title: "Contact – Owen Bick",
-      description: "Get in touch with Owen Bick.",
+      description: "How to reach Owen Bick.",
     },
   },
 }

@@ -43,20 +43,20 @@ export default function AboutPage() {
 
             <div className="text-center md:text-left">
               <h1 className="page-title">Owen Bick</h1>
-              <p className="label mt-3">Software Engineering Leader &middot; Austin</p>
+              <p className="label mt-3">Senior Engineering Manager &middot; Austin</p>
               <p className="mt-6 max-w-xl">
-                I&apos;m a Software Engineering Leader with 15+ years of experience building and scaling high-performing
-                engineering teams. I started as a developer working with everything from WordPress to modern React and
-                TypeScript stacks, that foundation shapes how I lead today.
+                I&apos;ve been writing software for over 15 years. I&apos;m self-taught: I started as a teenager, built
+                a lot of WordPress sites, and worked my way to React and TypeScript. Over time I moved from writing the
+                code to leading the people who write it.
               </p>
               <p className="mt-4 max-w-xl">
-                Currently, I partner with Series C+ startups to build and scale their engineering organizations where I
-                work on hiring senior talent, establishing technical strategy, and ensuring teams deliver on ambitious
-                roadmaps.
+                Today I&apos;m a Senior Engineering Manager at Imprint, on the Member Experience team. Before Imprint I
+                managed engineering at Smile Doctors, where my team owned booking, payments, and mobile. I also run
+                Weekend Labs, a small product consultancy.
               </p>
               <div className="flex justify-center gap-5 md:justify-start">
                 <Link href="/contact" className="portfolio-item more-link">
-                  Get in touch
+                  Contact
                 </Link>
                 <Link href="https://linkedin.com/in/bick" target="_blank" className="portfolio-item more-link">
                   LinkedIn

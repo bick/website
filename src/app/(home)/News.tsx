@@ -16,7 +16,7 @@ export default function News() {
     <section id="news">
       <div className="container">
         <div className="section">
-          <h2 className="label">In the news</h2>
+          <h2 className="label">Press</h2>
           {articles.map((article) => (
             <Link key={article.url} href={article.url} target="_blank" rel="nofollow" className="portfolio-item row">
               <span className="row-meta">{article.source}</span>
