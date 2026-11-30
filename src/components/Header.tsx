@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import React, { useEffect, useRef, useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { FaGithub, FaLinkedin } from "react-icons/fa"
 
-import NewsletterDialog from "@/components/NewsletterDialog";
-import ThemeToggle from "@/components/ThemeToggle";
+import NewsletterDialog from "@/components/NewsletterDialog"
+import ThemeToggle from "@/components/ThemeToggle"
 
 interface MenuItem {
   href: string
@@ -47,7 +47,9 @@ function HamburgerIcon({ open }: { open: boolean }) {
   return (
     <div className="flex h-5 w-5 flex-col items-center justify-center gap-[5px]">
       <span className={`${bar} ${open ? "translate-y-[7px] rotate-45" : ""}`} />
-      <span className={`block h-[2px] w-5 rounded-full bg-foreground transition-opacity duration-200 ${open ? "opacity-0" : ""}`} />
+      <span
+        className={`block h-[2px] w-5 rounded-full bg-foreground transition-opacity duration-200 ${open ? "opacity-0" : ""}`}
+      />
       <span className={`${bar} ${open ? "-translate-y-[7px] -rotate-45" : ""}`} />
     </div>
   )
@@ -62,6 +64,23 @@ const Header: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [newsletterOpen, setNewsletterOpen] = useState(false)
   const buttonRef = useRef<HTMLDivElement>(null)
+  const tiltRef = useRef<HTMLUListElement>(null)
+
+  // The nav tilts toward the cursor. vanilla-tilt is loaded lazily after first paint so it never
+  // blocks loading, and skipped for reduced motion and touch devices.
+  useEffect(() => {
+    const el = tiltRef.current as (HTMLUListElement & { vanillaTilt?: { destroy: () => void } }) | null
+    if (!el) return
+    if (!window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return
+    let cancelled = false
+    import("vanilla-tilt").then(({ default: VanillaTilt }) => {
+      if (!cancelled) VanillaTilt.init(el, { max: 5, speed: 400, glare: true, "max-glare": 0.05 })
+    })
+    return () => {
+      cancelled = true
+      el.vanillaTilt?.destroy()
+    }
+  }, [])
 
   useEffect(() => {
     setLogoSpin(0)
@@ -99,7 +118,9 @@ const Header: React.FC = () => {
       <header className="header fixed top-0 z-[9999] flex w-full items-center p-1 md:py-4">
         {/* Desktop nav */}
         <ul
-          className="mx-auto hidden w-full items-center justify-center rounded-[10px] border border-foreground/20 bg-background/60 dark:bg-[rgba(0,0,0,0.25)] px-4 py-0.5 backdrop-blur-md md:flex md:max-w-fit">
+          className="mx-auto hidden w-full items-center justify-center rounded-[10px] border border-foreground/20 bg-background/60 px-4 py-0.5 backdrop-blur-md dark:bg-[rgba(0,0,0,0.25)] md:flex md:max-w-fit"
+          ref={tiltRef}
+        >
           <li
             className="group relative mr-4"
             onMouseLeave={() => {
@@ -109,7 +130,7 @@ const Header: React.FC = () => {
             {isHome ? (
               <>
                 <span
-                  className={`${linkClasses} !mx-0 cursor-pointer select-none items-center !py-0 !text-3xl transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)]`}
+                  className={`${linkClasses} duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] !mx-0 cursor-pointer select-none items-center !py-0 !text-3xl transition-transform`}
                   style={{ transform: `rotate(${logoSpin}deg)` }}
                   onClick={() => setLogoSpin((prev) => prev + 720)}
                 >
@@ -159,7 +180,7 @@ const Header: React.FC = () => {
           ))}
 
           <li>
-            <ThemeToggle className={`${linkClasses} !py-0 cursor-pointer`} />
+            <ThemeToggle className={`${linkClasses} cursor-pointer !py-0`} />
           </li>
 
           <li className="relative">
@@ -184,7 +205,7 @@ const Header: React.FC = () => {
         </ul>
 
         {/* Mobile nav bar */}
-        <div className="w-full overflow-hidden rounded-[10px] border border-foreground/20 bg-background/60 dark:bg-[rgba(0,0,0,0.25)] backdrop-blur-md md:hidden">
+        <div className="w-full overflow-hidden rounded-[10px] border border-foreground/20 bg-background/60 backdrop-blur-md dark:bg-[rgba(0,0,0,0.25)] md:hidden">
           <div className="flex items-center justify-between px-4 py-2.5">
             <Link href="/" className="text-3xl no-underline">
               👻
@@ -197,12 +218,12 @@ const Header: React.FC = () => {
                   target="_blank"
                   rel="nofollow"
                   aria-label={social.label}
-                  className="text-neutral-600 dark:text-foreground/50 no-underline transition-colors hover:text-foreground"
+                  className="text-neutral-600 no-underline transition-colors hover:text-foreground dark:text-foreground/50"
                 >
                   <social.icon className="h-5 w-5" />
                 </Link>
               ))}
-              <ThemeToggle className="text-neutral-600 dark:text-foreground/50 transition-colors hover:text-foreground" />
+              <ThemeToggle className="text-neutral-600 transition-colors hover:text-foreground dark:text-foreground/50" />
               <button
                 onClick={() => setMobileOpen((prev) => !prev)}
                 className="relative z-[10001] flex h-9 w-9 items-center justify-center"
@@ -213,37 +234,43 @@ const Header: React.FC = () => {
             </div>
           </div>
 
-          {mobileOpen && (
-              <div>
-                <div className="px-4 pb-5 pt-3">
-                  <nav className="flex flex-col gap-1">
-                    {menuItems.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        className="rounded-lg px-3 py-3 text-lg font-medium text-foreground/80 no-underline transition-colors hover:bg-foreground/5 hover:text-foreground"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </nav>
-
-                  <div className="mt-4 flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileOpen(false)
-                        setNewsletterOpen(true)
-                      }}
-                      className="inline-block rounded-lg bg-foreground/10 px-5 py-2.5 text-base font-medium text-foreground no-underline shadow-[inset_0_0_20px_rgba(255,255,255,0.15)] transition-all hover:bg-foreground/20"
+          {/* Slides open and closed: grid rows animate 0fr -> 1fr, so the height follows the content. */}
+          <div
+            className={`ease-[cubic-bezier(0.22,1,0.36,1)] grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ${
+              mobileOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+            }`}
+            inert={!mobileOpen}
+          >
+            <div className="overflow-hidden">
+              <div className="px-4 pb-5 pt-3">
+                <nav className="flex flex-col gap-1">
+                  {menuItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="rounded-lg px-3 py-3 text-lg font-medium text-foreground/80 no-underline transition-colors hover:bg-foreground/5 hover:text-foreground"
                     >
-                      Subscribe
-                    </button>
-                  </div>
+                      {item.label}
+                    </Link>
+                  ))}
+                </nav>
+
+                <div className="mt-4 flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false)
+                      setNewsletterOpen(true)
+                    }}
+                    className="inline-block rounded-lg bg-foreground/10 px-5 py-2.5 text-base font-medium text-foreground no-underline shadow-[inset_0_0_20px_rgba(255,255,255,0.15)] transition-all hover:bg-foreground/20"
+                  >
+                    Subscribe
+                  </button>
                 </div>
               </div>
-          )}
+            </div>
+          </div>
         </div>
       </header>
       <NewsletterDialog open={newsletterOpen} onOpenChange={setNewsletterOpen} />
